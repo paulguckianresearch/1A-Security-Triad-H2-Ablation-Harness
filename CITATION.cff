@@ -7,8 +7,9 @@ authors:
     given-names: Paul
     affiliation: Independent Researcher, London, United Kingdom
 license: MIT
-version: 0.2.0
-date-released: 2026-10-24
+version: 1.0.1
+date-released: 2026-12-26
+doi: 10.5281/zenodo.23619209
 references:
   - type: software
     title: H4 Ablation Harness

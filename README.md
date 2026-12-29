@@ -43,18 +43,18 @@ assignment: this is the node-level experiment, not the relational one.
 
 ## Release status
 
-- **v0.1.0 (not deposited): pilot.** Three denials and the sham. A Docker
-  pilot batch was run on Windows before any deposit (I, X, A each 5/5 PASS;
-  sham 2/2 FAIL per test). It is kept under `results-pilot-v0.1.0/` as a
-  pre-specified pilot and is not the reported batch.
-- **v0.2.0 (this release): pre-registration.** Adds H2-P, H2-N and the
-  restoration phase; manifests, predictions and harness frozen
-  (`FROZEN_SHA256SUMS.txt`). `results/` holds only local calibration runs
-  on Linux.
-- **v1.0.0 (to follow): results.** The Docker batch run after v0.2.0 was
-  deposited, with every run's evidence bundle and `RESULTS.md`.
+| Release | Contents | DOI |
+|---------|----------|-----|
+| v0.1.0 | pilot harness: three denials and the sham | 10.5281/zenodo.23619210 |
+| v0.2.0 | pre-registration: manifests, predictions and harness frozen before the reported batch | 10.5281/zenodo.23619296 |
+| v1.0.0 | results: the reported Docker batch with every run's evidence | 10.5281/zenodo.23619886 |
+| v1.0.1 | this release: reproduction instructions and a checker; no frozen file or result changed | see Zenodo |
+| All versions | | 10.5281/zenodo.23619209 |
 
-See `docs/PUBLICATION_CHECKLIST.md` and `DEPOSIT.md`.
+Reported batch (24 October 2026): 25 of 25 PASS, 25 of 25 restorations,
+6 of 6 sham FAIL as expected. See `RESULTS.md`. The two batches run before
+the pre-registration deposit are kept as pilots in `results-pilot-v0.1.0/`
+and `results-predeposit-v0.2.0/`.
 
 ## Layout
 
@@ -66,14 +66,16 @@ paper1a-h2-ablation/
 ├── CHANGELOG.md
 ├── run_h2.py               runner (docker and local modes, sham control)
 ├── summarise.py            builds RESULTS.md from results/
-├── FROZEN_SHA256SUMS.txt   hashes of every file frozen at v0.1.0
+├── check_reproduction.py   compares a reproduction with the expected results
+├── FROZEN_SHA256SUMS.txt   hashes of every file frozen at v0.2.0
 ├── DEPOSIT.md              GitHub and Zenodo steps
 ├── Run-All-H2.ps1          Windows convenience script
 ├── manifests/              fixed specification and predictions, one per test
+├── docs/REPRODUCING.md     step-by-step reproduction, expected results
 ├── docs/EVIDENCE_RULES.md  presence and absence warrants, classification
 ├── experiments/H2/         receiver, source, compose file
 └── results/                append-only evidence bundles
-    └── H2-<I|X|A>/<docker|local|docker-sham|local-sham>/run-NN/
+    └── H2-<I|X|A|P|N>/<docker|docker-sham>/run-NN/
 ```
 
 ## Modes
@@ -90,15 +92,14 @@ and are not the reported batch.
 
 ## Running
 
-```
-python run_h2.py --dry-run                      # validate, print hashes
-python run_h2.py --execute --runs 5             # docker, all five tests, 5 runs each
-python run_h2.py --execute --runs 2 --sham      # harness control on the three denials, expected FAIL
-python summarise.py                             # write RESULTS.md
-```
+To reproduce the experiment, follow `docs/REPRODUCING.md`. In short:
 
-On Windows, `Run-All-H2.ps1` runs the dry run, five reported runs per test
-and two sham runs per test, then builds `RESULTS.md`.
+```
+python run_h2.py --dry-run
+python run_h2.py --execute --mode docker --ablation all --runs 5 --yes --results reproduction
+python run_h2.py --execute --mode docker --ablation all --runs 2 --sham --yes --results reproduction
+python check_reproduction.py reproduction
+```
 
 ## Evidence rules
 

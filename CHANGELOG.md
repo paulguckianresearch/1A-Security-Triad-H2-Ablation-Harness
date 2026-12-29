@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.1 - 2026-12-26
+
+Documentation release. No file listed in `FROZEN_SHA256SUMS.txt` and no result has changed.
+
+### Added
+- `docs/REPRODUCING.md`: step-by-step instructions, configurations, expected results and a description of each evidence file.
+- `check_reproduction.py`: compares a results folder with the frozen hashes and the expected results. Read-only.
+- `.gitattributes`: stops Git converting line endings, which would change the hashes on Windows.
+
+### Changed
+- README: release table with DOIs, reported result, layout and running instructions brought up to date.
+- `CITATION.cff`: version and DOI.
+
+## 1.0.0 - 2026-10-24
+
+Results release. The confirmatory Docker batch, run after the v0.2.0 deposit: 25 of 25 PASS, 25 of 25 restorations, 6 of 6 sham FAIL as expected. Both earlier batches kept as pilots.
+
 ## 0.2.0 - 2026-10-24
 
 Declared harness revision before the pre-registration deposit (nothing had been deposited at 0.1.0).
